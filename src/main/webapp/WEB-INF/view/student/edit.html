@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management App | Student Edit</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <h2>Edit Student Info</h2>
+    <form th:action="@{/students/edit}" th:method="POST" th:object="${student}">
+        <label>
+            <input th:field="*{id}" th:type="hidden">
+        </label>
+        <label>
+            <span>Student Code</span>
+            <input th:field="*{studentCode}" th:type="text"><br>
+        </label>
+        <label>
+            <span>Full Name</span>
+            <input th:field="*{fullName}" th:type="text"><br>
+        </label>
+        <label>
+            <span>Email</span>
+            <input th:field="*{email}" th:type="text"><br>
+        </label>
+        <label>
+            <span>Major</span>
+            <input th:field="*{major}" th:type="text"><br>
+        </label>
+        <label>
+            <span>GPA</span>
+            <input th:field="*{gpa}" th:type="text"><br>
+        </label>
+        <label>
+            <input th:type="submit" th:value="Update">
+        </label>
+    </form>
+</main>
+</body>
+</html>

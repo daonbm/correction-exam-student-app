@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main}">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management App | Student List</title>
+</head>
+<body>
+    <main layout:fragment="content">
+        <h2>List of students</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Student Code</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Major</th>
+                    <th>GPA</th>
+                    <th>
+                        <a class="btn-add"
+                           th:type="button"
+                           th:href="@{/students/add}">Add</a>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="student : ${students}">
+                    <td th:text="${student.id}">1</td>
+                    <td th:text="${student.studentCode}">STU123</td>
+                    <td th:text="${student.fullName}">Alice</td>
+                    <td th:text="${student.email}">alice@gmail.com</td>
+                    <td th:text="${student.major}">IT</td>
+                    <td th:text="${student.gpa}">7.5</td>
+                    <td>
+                        <a class="btn-edit"
+                           th:type="button"
+                           th:href="@{/students/edit/{id}(id=${student.id})}">Edit</a>
+                        <a class="btn-remove"
+                           th:type="button"
+                           th:href="@{/students/remove/{id}(id=${student.id})}">Remove</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

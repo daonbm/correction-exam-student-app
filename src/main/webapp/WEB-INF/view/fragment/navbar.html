@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+    <nav th:fragment="navbar">
+        <ul class="menu">
+            <li class="menu-item">
+                <a th:href="@{/}">Home</a>
+            </li>
+            <li class="menu-item">
+                <a th:href="@{/about}">About</a>
+            </li>
+            <li class="menu-item">
+                <a th:href="@{/students}">Students</a>
+            </li>
+            <li class="menu-item">
+                <a th:href="@{/contact}">Contact</a>
+            </li>
+        </ul>
+    </nav>
+</body>
+</html>

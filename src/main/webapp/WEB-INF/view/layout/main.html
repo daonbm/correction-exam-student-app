@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management App</title>
+    <link rel="stylesheet" th:href="@{/static/css/styles.css}">
+</head>
+<body>
+    <header th:replace="~{fragment/header}"></header>
+
+    <nav th:replace="~{fragment/navbar}"></nav>
+
+    <main layout:fragment="content">
+        Main Dynamic Content
+    </main>
+
+    <footer th:replace="~{fragment/footer}"></footer>
+</body>
+</html>
